@@ -129,11 +129,21 @@ function bindCart(){
   };
 }
 
+function initMotion(){
+  const targets=app.querySelectorAll(".hero,.ban,.sec,.band,.shop-intro,.about,.card,.pdp,.cart");
+  if(!("IntersectionObserver" in window)){targets.forEach(el=>el.classList.add("is-visible"));return}
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}});
+  },{threshold:.08,rootMargin:"0px 0px -35px 0px"});
+  targets.forEach((el,i)=>{el.classList.add("reveal");if(el.classList.contains("card"))el.style.transitionDelay=(i%4)*70+"ms";observer.observe(el)});
+}
+
 function route(){
   const h=(location.hash||"#home").slice(1); let page=h.split("-")[0];
   if(h.startsWith("product-")){ app.innerHTML=product(h.slice(8)); bindProduct(h.slice(8)); }
   else { page = pages[h]?h:"home"; app.innerHTML=pages[page](); if(page==="cart") bindCart();
     if(page==="contact") $("#cf").onsubmit=e=>{e.preventDefault();const b=`From: ${$("#cn").value} (${$("#ce").value})\n\n${$("#cm").value}`;location.href=`mailto:${CONFIG.orderEmail}?subject=${encodeURIComponent("VANTA enquiry")}&body=${encodeURIComponent(b)}`}; }
+  initMotion();
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===(h.startsWith("product-")?"shop":page)));
   document.title = "VANTA"; scrollTo(0,0);
 }
