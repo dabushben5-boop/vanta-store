@@ -2,7 +2,7 @@
    Store settings and products. Change prices, sizes, colors and text here.
    "art" picks the drawing (hoodie / tee / pants). "colors" lists the color options.
    "pair" links the black and white hoodie pages together.
-   Images are VANTA design mockups drawn in code. No supplier photos or supplier data are used.
+   Images are the VANTA product mockups supplied by the owner.
    Replace art() with real <img> photos once samples exist. */
 const CONFIG = {
   currency: "₪",
@@ -52,12 +52,12 @@ cart = cart.filter(l=>{const p=PRODUCTS.find(x=>x.id===l.id);return p&&!p.soon&&
 const save = () => { try{ localStorage.setItem("vanta-cart",JSON.stringify(cart)); }catch(e){} $("#cnt").textContent = cart.reduce((a,l)=>a+l.qty,0); };
 const toast = m => { const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),2200); };
 
-/* PRODUCT PHOTOS: real photographs only. Nothing is drawn or generated.
+/* PRODUCT PHOTOS: VANTA product mockups supplied by the owner.
    Add photos per color in a product's "images", e.g. images:{Black:["photos/hoodie-black-1.jpg", ...]}.
    Use only images you have permission to use. In this hosted preview only data: URIs load;
    on your own host (GitHub Pages, Netlify) relative file paths work. */
 const imgList = (p,ci) => (p.images && p.images[p.colors[ci||0].n]) || [];
-const PRODUCT_PHOTOS = ["images/hoodie-black.svg","images/hoodie-white.svg","images/tee-black.svg","images/pants-black.svg"];
+const PRODUCT_PHOTOS = ["images/vanta-hoodie-black.jpg","images/vanta-hoodie-white.jpg","images/vanta-oversized-tee.jpg","images/vanta-streetwear-pants.jpg"];
 function art(p, view, ci){
   const idx = p.id==="hoodie-black"?0:p.id==="hoodie-white"?1:p.id==="tee"?2:p.id==="pants"?3:-1;
   if(idx<0) return "";
