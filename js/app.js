@@ -10,7 +10,7 @@ const CONFIG = {
   shipping: 0,
   formEndpoint: ""                       // optional free Formspree URL
 };
-const MOCK_NOTE = "VANTA logo printing or embroidery has not been confirmed with the supplier yet.";
+const MOCK_NOTE = "Supplier logo printing and embroidery options are listed for sourcing review. Final VANTA branding is not yet approved or ordered.";
 /* SUPPLIER DATA (owner-only, shown on #sourcing, never on product pages).
    Read from the Alibaba listing page itself. Not verified: shipping to Israel, final price, colors,
    sizes, and whether the supplier will actually embroider VANTA. Confirm with the supplier in writing. */
@@ -28,18 +28,18 @@ const SRC_HOODIE = {
 const UNVERIFIED = [{ platform:"AliExpress", url:"https://he.aliexpress.com/item/1005005449863049.html?gatewayAdapt=usa2isr4itemAdapt", why:"The page returned no readable text (it needs JavaScript), so the product, price, colors, sizes and customization could not be identified. Not added to the store." }];
 const BLACK = {n:"Black",h:"#141414"}, WHITE = {n:"White",h:"#ecebe5"}, GREY = {n:"Grey",h:"#77766f"};
 const PRODUCTS = [
-  { id:"hoodie-black", name:"VANTA Hoodie", art:"hoodie", price:100, sizes:[], colors:[BLACK], pair:"hoodie-white", soon:true, source:SRC_HOODIE,
-    desc:"A heavyweight oversized pullover hoodie in black. Fabric, sizes and logo details are being confirmed with the supplier.",
-    details:["Oversized fit","100% cotton, to be confirmed with a sample","Sizes: to be confirmed","VANTA logo customization: not yet confirmed"] },
-  { id:"hoodie-white", name:"VANTA Hoodie", art:"hoodie", price:100, sizes:[], colors:[WHITE], pair:"hoodie-black", soon:true, source:SRC_HOODIE,
-    desc:"A heavyweight oversized pullover hoodie in white. Fabric, sizes and logo details are being confirmed with the supplier.",
-    details:["Oversized fit","100% cotton, to be confirmed with a sample","Sizes: to be confirmed","VANTA logo customization: not yet confirmed"] },
-  { id:"tee", name:"VANTA Oversized T-Shirt", art:"tee", price:70, sizes:[], colors:[BLACK,WHITE], soon:true, source:null,
-    desc:"A planned oversized T-shirt. A supplier has not been found yet.",
-    details:["Planned colors: black and white","Sizes, fabric and logo method to be confirmed"] },
-  { id:"pants", name:"VANTA Streetwear Pants", art:"pants", price:110, sizes:[], colors:[BLACK,GREY], soon:true, source:null,
-    desc:"Planned relaxed streetwear pants. A supplier has not been found yet.",
-    details:["Planned colors: black and grey","Sizes, fabric and logo method to be confirmed"] }
+  { id:"hoodie-black", name:"VANTA Hoodie", art:"hoodie", price:100, sizes:[], colors:[BLACK], pair:"hoodie-white", soon:true, source:{platform:"UNIT-100",url:"https://www.unithundred.com/blanks/",title:"WG0006 Unisex oversized hoodie, 350 GSM, 100% cotton",price:"$16.90 each at 50 pcs; $14.10 at 100 pcs (supplier-listed)",shipping:"Israel shipping quote not confirmed",custom:"Supplier says it supports screen print, DTG, DTF, embroidery and private labels.",note:"Minimum 50 pieces per style; colors and sizes can be mixed."},
+    desc:"Oversized 350 GSM cotton hoodie. Supplier model WG0006 is a sourcing candidate; VANTA branding and final sample are not yet approved.",
+    details:["UNIT-100 model WG0006","350 GSM, 100% cotton per supplier catalog","Sizes S–3XL; 10 colors listed","Custom logo print and embroidery options; confirm placement and final quote"] },
+  { id:"hoodie-white", name:"VANTA Hoodie", art:"hoodie", price:100, sizes:[], colors:[WHITE], pair:"hoodie-black", soon:true, source:{platform:"UNIT-100",url:"https://www.unithundred.com/blanks/",title:"WG0006 Unisex oversized hoodie, 350 GSM, 100% cotton",price:"$16.90 each at 50 pcs; $14.10 at 100 pcs (supplier-listed)",shipping:"Israel shipping quote not confirmed",custom:"Supplier says it supports screen print, DTG, DTF, embroidery and private labels.",note:"Minimum 50 pieces per style; colors and sizes can be mixed."},
+    desc:"Oversized 350 GSM cotton hoodie in white. Supplier model WG0006 is a sourcing candidate; VANTA branding and final sample are not yet approved.",
+    details:["UNIT-100 model WG0006","350 GSM, 100% cotton per supplier catalog","Sizes S–3XL; white color availability to reconfirm","Custom logo print and embroidery options; confirm placement and final quote"] },
+  { id:"tee", name:"VANTA Oversized T-Shirt", art:"tee", price:70, sizes:[], colors:[BLACK,WHITE], soon:true, source:{platform:"UNIT-100",url:"https://www.unithundred.com/blanks/",title:"WG0015 Unisex oversized tee, 235 GSM, 100% combed cotton",price:"$6.50 each at 100 pcs (supplier-listed)",shipping:"Israel shipping quote not confirmed",custom:"Supplier supports screen print, DTG, DTF, embroidery and private labels.",note:"Minimum 50 pieces per style; price shown is for 100 pieces."},
+    desc:"235 GSM oversized cotton T-shirt. Supplier model WG0015 is a sourcing candidate; VANTA branding and final sample are not yet approved.",
+    details:["UNIT-100 model WG0015","235 GSM, 100% combed cotton","Sizes S–3XL; 16 colors listed","Custom logo print and embroidery options; confirm placement and final quote"] },
+  { id:"pants", name:"VANTA Streetwear Pants", art:"pants", price:110, sizes:[], colors:[BLACK,GREY], soon:true, source:{platform:"DOZE OPO",url:"https://www.dozeopo.com/?tab=catalog",title:"K350106 350G Sweatpants",price:"$12.99 for a sample (supplier-listed)",shipping:"Displayed shipping estimate is for US only; Israel quote not confirmed",custom:"Supplier advertises DTG, screen print, puff print and custom woven labels.",note:"Bulk minimum, final logo price and Israel shipping need written confirmation."},
+    desc:"350 GSM streetwear sweatpants. DOZE OPO model K350106 is a sourcing candidate; VANTA branding and final sample are not yet approved.",
+    details:["DOZE OPO model K350106","350 GSM brushed fleece, per supplier catalog","Zipper pockets listed","Custom print and woven-label options; confirm pants logo placement"] }
 ];
 /* ============ END EDIT ============ */
 
